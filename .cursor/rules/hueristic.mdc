@@ -1,0 +1,16 @@
+---
+description: Entry point for the Hueristic project. Points at AGENTS.md and the docs/ memory files.
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the repo root before doing anything. It lists the project invariants,
+the session protocol, and a map of the `docs/` directory.
+
+At minimum, every session: read the top entry of `docs/JOURNAL.md`, read
+`docs/BACKLOG.md`, and read `docs/WORKING-AGREEMENT.md`.
+
+Two rules that are violated most often, repeated here so they are hard to miss:
+
+- **Tests ship in the same commit as the logic they test.** One commit, one logical change.
+- **End the session by updating `docs/JOURNAL.md`, `docs/BACKLOG.md`, and (if applicable)
+  `docs/DEAD-ENDS.md` and `docs/DECISIONS.md` — in the same commit as your last change.**

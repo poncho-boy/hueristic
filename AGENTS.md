@@ -1,0 +1,99 @@
+# Hueristic — agent guide
+
+Hueristic answers one question about one garment: **should I buy this?** You pick your
+colour season yourself, drop in a photo of an item, and the app tells you how well that
+item's colours fit your palette. Everything runs on your device.
+
+**Status: pre-code.** This repo currently contains only planning and memory artifacts.
+No application code, no build, no tests yet. See `docs/PLAN.md` for what gets built first.
+
+---
+
+## Read these before doing anything
+
+| File | What it is | When to read |
+| --- | --- | --- |
+| `docs/WORKING-AGREEMENT.md` | How Shannon wants to be worked with | Every session |
+| `docs/JOURNAL.md` | Where things stand, newest entry first | Every session |
+| `docs/BACKLOG.md` | What is left to do | Every session |
+| `docs/DECISIONS.md` | Settled decisions and rejected alternatives | Before changing direction |
+| `docs/DEAD-ENDS.md` | What was tried and did not work | Before attempting anything clever |
+| `docs/PLAN.md` | Phased plan, testing strategy, non-goals | Before starting a phase |
+| `docs/DESIGN-CONVERSATION.md` | The full narrative of how we got here | Once, for context |
+| `docs/HOSTING.md` | Deploy target, DNS, what Shannon must do by hand | When touching deploy |
+
+`docs/DECISIONS.md` entries have IDs (`D-01`, `D-02`, …). Cite them in commit messages and
+in code comments when a decision explains something non-obvious.
+
+---
+
+## Invariants
+
+These are not preferences. Breaking one of these is a bug, not a design choice. Each links
+to the decision record that establishes it.
+
+1. **The app never infers anything about a person from an image.** Colour season, Kibbe ID,
+   hair/eye/skin colouring — all self-declared, always. We evaluate the *garment*, never the
+   wearer, and never the wearer's body. (`D-06`)
+2. **Images never leave the device** unless the user has given explicit, specific consent for
+   a feature that requires it, and the UI says so at the moment it happens. The colour lens is
+   permanently local. (`D-07`)
+3. **Every verdict is about the garment, not the person.** The grammatical subject of any
+   user-facing sentence is the item. (`D-06`)
+4. **Clustering is deterministic.** Seeded initialisation, no unseeded randomness anywhere in
+   the scoring path, or the tests flake and the same photo gives two answers. (`D-10`)
+5. **Background and skin never contaminate a garment's colour**, and the region we measured is
+   always shown to the user before a verdict is given. (`D-11`)
+6. **Uncertainty is not a verdict.** "I can't read this photo" is a distinct state from "this
+   garment is a borderline fit", and it always comes with a way to fix it. (`D-04`)
+7. **One commit, one logical change, with its tests in the same commit.** (`D-19`)
+
+---
+
+## Session protocol
+
+1. Read `docs/JOURNAL.md` (top entry), `docs/BACKLOG.md`, and `docs/WORKING-AGREEMENT.md`.
+2. Skim `docs/DEAD-ENDS.md` if you are about to try something non-obvious.
+3. Do the work in small commits. Tests ship in the same commit as the logic they cover.
+4. **Before the session ends**, in the same commit as your last change:
+   - add a `docs/JOURNAL.md` entry at the top (newest first),
+   - update `docs/BACKLOG.md` statuses,
+   - append to `docs/DEAD-ENDS.md` anything you tried that failed,
+   - add a `docs/DECISIONS.md` record for anything you decided that a future session
+     might otherwise re-litigate.
+
+A separate "update the docs" commit is a commit that gets skipped. Same commit, every time.
+
+**Prefer a test over a doc.** If something you learned can be expressed as a test, write the
+test instead of writing it down. A stale doc lies quietly; a stale test fails loudly.
+
+---
+
+## Commands
+
+None yet — there is no application code. This table gets filled in during Phase 0
+(see `docs/PLAN.md`).
+
+| Task | Command |
+| --- | --- |
+| Install | _TBD_ |
+| Dev server | _TBD_ |
+| Unit tests | _TBD_ |
+| E2E tests | _TBD_ |
+| Typecheck + lint | _TBD_ |
+
+---
+
+## Vocabulary
+
+Worth getting right, because the domain terms are easy to conflate.
+
+- **Season** — one of the four colour seasons (Spring, Summer, Autumn, Winter), each defined
+  by a palette plus ranges on three axes.
+- **The three axes** — *hue* (warm ↔ cool), *value* (light ↔ dark), and *chroma*
+  (bright ↔ muted). Chroma is not the same as saturation; we work in a perceptual space.
+- **Lens** — one evaluator that takes a garment and a profile and returns a verdict. The
+  colour lens is local. The Kibbe lens will be remote. The result card renders a list of them.
+- **Profile** — the user's self-declared attributes. Holds a season today; will hold Kibbe ID
+  and colouring later. Always an extensible object, never a bare season. (`D-08`)
+- **Verdict** — one of five bands: Yes, Leaning yes, Borderline, Leaning no, No. (`D-03`)

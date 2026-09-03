@@ -1,0 +1,65 @@
+# Hueristic
+
+Should I buy this?
+
+Hueristic is a small web app that answers that question for one garment at a time. You tell it
+your colour season once, then drop in a photo — a phone snap, a screenshot from a shopping
+site, anything — and it tells you how well that item's colours fit your palette, and if they
+don't, which way they miss.
+
+It runs entirely in your browser. Your photos are never uploaded.
+
+## Status
+
+**Pre-code.** This repository currently contains planning and project-memory artifacts only:
+no application code, no build, no tests. That is deliberate — the design was worked out before
+any code was written, and it is all recorded in `docs/`.
+
+Start with [`docs/PLAN.md`](docs/PLAN.md) for what gets built, in what order, and how it will
+be tested.
+
+## Why it works this way
+
+Colour season fit is *computable*. A season is defined by three axes — hue (warm to cool),
+value (light to dark), and chroma (bright to muted) — and each season has a palette that can be
+written down as a list of colours. So the app pulls the dominant colours out of the garment,
+converts them to a perceptual colour space, and measures how far they sit from the palette on
+each axis.
+
+That is ordinary arithmetic. No machine learning model is needed for the core feature, which is
+why the whole thing can run on your device, instantly, for free, and show you its work instead
+of asking you to trust it.
+
+## Two things it deliberately does not do
+
+**It never looks at you.** Your season, and later your Kibbe image ID and your own colouring,
+are things you tell the app. It does not analyse your face, your body, or your appearance to
+guess them. It evaluates the garment.
+
+**It does not grade you.** The verdict is about an item of clothing and a palette, which is
+closer to a spell-checker than a critic. There is no score to feel bad about, no history of
+your bad purchases, and every answer that isn't a clean yes tells you *which* axis is off so
+you know what to look for instead.
+
+## Documentation
+
+| File | What it covers |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | How to work in this repo (project invariants, session protocol) |
+| [`docs/PLAN.md`](docs/PLAN.md) | Phased implementation plan, testing strategy, non-goals |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every settled decision, with the alternatives rejected |
+| [`docs/BACKLOG.md`](docs/BACKLOG.md) | What is left to do, and ideas parked for later |
+| [`docs/JOURNAL.md`](docs/JOURNAL.md) | Running log of progress, newest first |
+| [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) | Approaches that were tried and did not work |
+| [`docs/DESIGN-CONVERSATION.md`](docs/DESIGN-CONVERSATION.md) | The narrative of how the design was reached |
+| [`docs/HOSTING.md`](docs/HOSTING.md) | Deploy target, DNS setup, manual steps |
+| [`docs/WORKING-AGREEMENT.md`](docs/WORKING-AGREEMENT.md) | Collaboration preferences |
+
+## Running it locally
+
+Nothing to run yet. This section gets filled in during Phase 0, along with the command table
+in `AGENTS.md`.
+
+## Licence
+
+Not yet chosen. See `docs/BACKLOG.md`.
