@@ -1,0 +1,127 @@
+# Hosting
+
+## Target
+
+**One Next.js application on Vercel, serving the whole domain.**
+
+| URL | What it serves |
+| --- | --- |
+| `shannongoad.com` | Near-blank landing page (`app/page.tsx`) |
+| `shannongoad.com/hueristic` | The app (`app/hueristic/page.tsx`) |
+
+That is it. No second project, no proxy, no rewrite layer. `/hueristic` is an ordinary Next
+route, which is the whole point: there is **no `basePath`** to configure and therefore none of the
+asset paths that resolve in development and 404 in production. See `D-15` for why this replaced
+the original GitHub Pages plan — short version, Kibbe needs a server route and Pages cannot host
+one.
+
+Consequences worth knowing:
+
+- Every commit gets a preview URL, which is how Shannon sees work in progress.
+- The app is reachable at Vercel's own `*.vercel.app` URL immediately. **DNS is not a blocker for
+  development** — do not wait on it.
+- If the app ever wants its own domain, Vercel can serve one project on several domains. Nothing
+  here forecloses that.
+
+## Where the domain lives
+
+`shannongoad.com` was bought through Squarespace long ago, then paid through Google Domains.
+Google Domains was sold to Squarespace in 2023 and all accounts were migrated, so it is almost
+certainly back in a **Squarespace Domains** account. First step of any DNS work is logging in
+there and confirming.
+
+---
+
+## Setup runbook
+
+Steps 1 to 3 are Shannon's; step 4 onward is the agent's. Tracked as `S1`–`S3` in `BACKLOG.md`.
+
+### 1. Create the repository
+
+Named **`hueristic`**, lowercase. Then send the exact GitHub username — it is needed to connect
+Vercel.
+
+### 2. Connect Vercel
+
+Sign in to Vercel with GitHub, import the `hueristic` repository, and accept the detected Next.js
+defaults. Vercel deploys on every push to the default branch and gives every other branch a
+preview URL.
+
+### 3. Point the domain at Vercel
+
+In the Vercel project: **Settings → Domains → Add**, and add both `shannongoad.com` and
+`www.shannongoad.com`.
+
+Vercel then shows a **domain card** with the exact DNS records to create. **Use the values on that
+card.** This is the one part of this document that must not be copied from a guide, including this
+one: Vercel assigns A-record addresses from an anycast pool per project and plan, and each project
+gets its own `www` CNAME target. Older documentation quotes a single global IP that may simply not
+be the right value for this project.
+
+For orientation only — do not paste these without checking the card:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| `A` | `@` | Whatever the domain card shows. Commonly `76.76.21.21`, but newer projects get a pool address such as `216.198.79.1` |
+| `CNAME` | `www` | Whatever the domain card shows, e.g. `d1d4fc829fe7bc7c.vercel-dns-017.com` |
+
+Then, at Squarespace Domains:
+
+1. **Delete any parking or default record** on the apex first. An unused Squarespace domain almost
+   certainly has one, and it will conflict.
+2. Add the `A` record on `@` with the card's value.
+3. Add the `CNAME` on `www` with the card's value.
+
+Two things that are easy to get wrong. The apex **must** be an `A` record and cannot be a `CNAME` —
+DNS forbids a CNAME coexisting with the `NS` and `SOA` records every zone apex requires, so
+registrars that offer "CNAME flattening" are doing something non-standard. And if Squarespace shows
+a trailing dot in a CNAME value, leave it: it marks a fully-qualified name and is intentional.
+
+HTTPS needs no action; Vercel provisions and renews the certificate once DNS resolves. Propagation
+can take up to 24 hours, so a certificate warning on the first day is expected rather than broken.
+
+### 4. Verify
+
+```bash
+dig shannongoad.com +noall +answer -t A
+dig www.shannongoad.com +noall +answer -t CNAME
+```
+
+Both should return the values from the domain card. Vercel's own check is
+`vercel domains inspect shannongoad.com`, which prints the expected records alongside what is
+actually resolving — more useful than `dig` when something is wrong, because it shows the
+difference.
+
+---
+
+## Things deliberately not needed
+
+Listed because they were part of the abandoned GitHub Pages plan and a future session might
+otherwise add them back:
+
+- **No `basePath` or `assetPrefix`.** `/hueristic` is a route. Adding a basePath would break it.
+- **No `.nojekyll` file.** That was a Pages concern only.
+- **No `CNAME` file in the repository.** Vercel manages the domain in project settings.
+- **No static export.** Server routes are needed from Phase 8, so the app deploys as a normal
+  Next.js application rather than `output: 'export'`.
+
+## When Kibbe arrives
+
+Phase 8 introduces the first server route and the first secret. Notes for then:
+
+- The vision provider's API key goes in **Vercel environment variables**, scoped per environment.
+  It must never be committed, and it must never be referenced from client-side code.
+- The **mock provider is the default** (`D-17`), so preview deployments and CI work with no key and
+  no spend. The real provider activates only when the key is present.
+- The route needs **rate limiting** before it goes live with a real key, since each call costs
+  money and the endpoint is public.
+- Vercel's free tier has execution limits on serverless functions. A single downscaled image
+  through a vision model fits comfortably, but this is the constraint to check first if the route
+  starts timing out.
+
+## Privacy note that belongs in user-facing copy
+
+Vercel, like every web host, logs visitor IP addresses. This does not affect the claim that photos
+never leave the device — the colour lens genuinely runs in the browser — but the privacy copy
+should say so plainly rather than let someone discover it later. Overclaiming here would be worse
+than the fact itself. See `D-07`.
