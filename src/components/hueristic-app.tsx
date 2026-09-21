@@ -34,7 +34,19 @@ export function HueristicApp() {
       </header>
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-12 sm:px-10 sm:py-20">
-        {showPicker ? (
+        {!hydrated ? (
+          /*
+           * Whether to show the picker or the main view depends on local
+           * storage, which the server cannot see. Rendering either one would
+           * mean a visible flip for half of all visitors, so the server renders
+           * neither. There is nothing SSR-able here: the whole app is local.
+           */
+          <div aria-hidden className="mx-auto w-full max-w-xl text-center">
+            <div className="mx-auto h-12 w-3/4 rounded-lg bg-line/50" />
+            <div className="mx-auto mt-6 h-5 w-full rounded bg-line/40" />
+            <div className="mt-10 h-64 rounded-2xl border border-dashed border-line" />
+          </div>
+        ) : showPicker ? (
           <div className="mx-auto w-full max-w-2xl">
             <h1 className="font-display text-4xl tracking-tight sm:text-5xl">
               {season === null

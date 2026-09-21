@@ -61,6 +61,19 @@ test.describe("the deployed app", () => {
     );
   });
 
+  test("server-renders neither the picker nor the main view", async ({
+    request,
+  }) => {
+    // Which one to show depends on local storage, which the server cannot see.
+    // Committing to either would mean a visible flip for half of all visitors,
+    // so the server commits to neither.
+    const html = await (await request.get("/hueristic")).text();
+
+    expect(html).not.toContain("Which colour season are you?");
+    expect(html).not.toContain("Should I buy this?");
+    expect(html).toContain("never uploaded");
+  });
+
   test("does not flash the wrong season while hydrating", async ({ page }) => {
     // The chip reserves its space and stays blank until storage has been read,
     // so a returning visitor never sees "No season chosen yet" first.
