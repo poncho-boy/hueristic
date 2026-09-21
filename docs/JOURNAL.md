@@ -10,16 +10,52 @@ reads nothing else.
 
 ## State of the world
 
-**Updated:** 3 Sep 2026
+**Updated:** 21 Sep 2026
 
 - **Phase:** pre-Phase-0. Planning and memory artifacts only. No application code, no build,
-  no tests, nothing deployed.
-- **Next action:** Phase 0 in `PLAN.md` — scaffold the Next app, wire up CI and Vercel, get a
-  landing page and app shell live.
-- **Blocked on Shannon:** her exact GitHub username, creating the `hueristic` repo, and pointing
-  the domain at Vercel. See `BACKLOG.md` items S1 to S3. None of it blocks Phase 0 development —
-  Vercel's own preview URL works fine until DNS is sorted.
+  no tests, nothing deployed. Unchanged since 3 Sep.
+- **Next action:** Phase 0 in `PLAN.md` — scaffold the Next app, wire up CI, get a landing page
+  and app shell live. **This is not blocked**; see below.
+- **Blocked on Shannon:** her exact GitHub username, creating the `hueristic` repo, connecting
+  Vercel, and the DNS records. `BACKLOG.md` items S1 to S3. None of it blocks scaffolding —
+  that work can land on the branch now and be pushed to the repo when it exists.
+- **DNS is surveyed but untouched.** See the current-state table in `HOSTING.md`. The important
+  finding: the domain carries live Mailgun email records that must not be disturbed.
 - **Nothing has been tried and failed yet.** `DEAD-ENDS.md` is empty.
+
+---
+
+## 21 Sep 2026 — Surveyed the real DNS, corrected the runbook
+
+Short session, prompted by Shannon asking whether I could see her Squarespace DNS settings page.
+I cannot — it is behind her account login. But the DNS itself is public, so I queried it directly
+instead of guessing, and the actual state differs from what the runbook assumed in two ways that
+matter.
+
+**The runbook was about to give dangerous advice.** I had written "delete any parking or default
+record", reasoning from the general case of an unused Squarespace domain. The domain carries live
+`MX` records routing mail through **Mailgun**, plus a matching SPF `TXT` record. Following that
+instruction literally would have broken email delivery. The runbook now names those records
+explicitly and says to leave them alone. Worth remembering as a general lesson: a generic
+"clear out the old records" instruction is unsafe on any domain you have not actually looked at.
+
+**The apex is genuinely empty**, which matches what Shannon said — no `A` or `AAAA` at all, so
+`shannongoad.com` does not resolve. Adding the Vercel `A` record is therefore purely additive
+with nothing to remove first.
+
+**`www` points at a dead Google page.** It CNAMEs to `ghs.googlehosted.com`, a leftover Google
+Sites or Workspace configuration, and it currently returns a 404. So it is the one record being
+replaced, and nothing of value is lost by replacing it.
+
+Two smaller findings. The nameservers are still Google Cloud DNS, which is the normal end state
+for a Google Domains registration migrated to Squarespace — the Squarespace panel is the right
+place to edit and writes through to them. And there is no `CAA` record, which is good news by
+absence: a restrictive one is a classic cause of certificate provisioning silently failing, and
+there isn't one to trip over.
+
+**No code again this session.** Eighteen days have passed with the repo untouched, which is worth
+naming: Phase 0 was never actually blocked on Shannon. Scaffolding can land on the branch now and
+move to the real repo when it exists. That is the recommendation going into the next session.
 
 ---
 

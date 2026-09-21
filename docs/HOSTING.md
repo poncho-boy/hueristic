@@ -26,9 +26,35 @@ Consequences worth knowing:
 ## Where the domain lives
 
 `shannongoad.com` was bought through Squarespace long ago, then paid through Google Domains.
-Google Domains was sold to Squarespace in 2023 and all accounts were migrated, so it is almost
-certainly back in a **Squarespace Domains** account. First step of any DNS work is logging in
-there and confirming.
+Google Domains was sold to Squarespace in 2023 and all accounts were migrated. Confirmed by the
+nameservers below: registration is managed at **Squarespace Domains**, while the authoritative
+nameservers are still Google Cloud DNS, which is the normal end state for a migrated Google
+Domains registration. Squarespace's DNS settings panel is the right place to edit records, and it
+writes through to those nameservers.
+
+## Current DNS state
+
+Observed 21 Sep 2026 by public DNS query, before any changes. Re-check with the commands in
+[Verify](#4-verify) rather than trusting this snapshot.
+
+| Record | Value | What it means |
+| --- | --- | --- |
+| `A` / `AAAA` on `@` | **none** | The apex does not resolve at all. `shannongoad.com` is dead |
+| `CNAME` on `www` | `ghs.googlehosted.com` | Leftover Google-hosted site. Returns HTTP 404 — it serves nothing |
+| `MX` on `@` | `mxa.mailgun.org`, `mxb.mailgun.org` | **Live email routing through Mailgun** |
+| `TXT` on `@` | `v=spf1 include:mailgun.org ~all` | SPF for the above |
+| `CAA` | none | Nothing restricting certificate issuance, so Vercel can provision TLS |
+| `NS` | `ns-cloud-a1..a4.googledomains.com` | Google Cloud DNS, as described above |
+
+Two consequences for the setup below.
+
+**Do not touch the `MX` or `TXT` records.** They are a working email configuration. Nothing about
+pointing the website at Vercel requires changing them, and deleting them would break mail
+delivery for the domain. Any instruction to "clear out the old records" must exclude these.
+
+**There is no apex parking record to remove.** Adding the `A` record is purely additive. The only
+record being *replaced* is the `www` CNAME, which currently points at a Google-hosted page that
+404s, so nothing of value is lost.
 
 ---
 
@@ -65,12 +91,11 @@ For orientation only — do not paste these without checking the card:
 | `A` | `@` | Whatever the domain card shows. Commonly `76.76.21.21`, but newer projects get a pool address such as `216.198.79.1` |
 | `CNAME` | `www` | Whatever the domain card shows, e.g. `d1d4fc829fe7bc7c.vercel-dns-017.com` |
 
-Then, at Squarespace Domains:
+Then, at Squarespace Domains, given the current state recorded above:
 
-1. **Delete any parking or default record** on the apex first. An unused Squarespace domain almost
-   certainly has one, and it will conflict.
-2. Add the `A` record on `@` with the card's value.
-3. Add the `CNAME` on `www` with the card's value.
+1. **Add** an `A` record on `@` with the card's value. Nothing to delete first — the apex is empty.
+2. **Replace** the `www` CNAME, changing it from `ghs.googlehosted.com` to the card's value.
+3. **Leave `MX` and `TXT` alone.** They route live email through Mailgun.
 
 Two things that are easy to get wrong. The apex **must** be an `A` record and cannot be a `CNAME` —
 DNS forbids a CNAME coexisting with the `NS` and `SOA` records every zone apex requires, so

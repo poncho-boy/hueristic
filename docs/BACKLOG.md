@@ -18,7 +18,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | --- | --- | --- | --- |
 | S1 | GitHub username, exact | `todo` | Needed for the repo and for Vercel's GitHub connection |
 | S2 | Create the `hueristic` repo | `todo` | Lowercase. See `HOSTING.md` |
-| S3 | Point `shannongoad.com` at Vercel | `todo` | DNS steps in `HOSTING.md`. Not needed to develop — Vercel's own URL works meanwhile |
+| S3 | Point `shannongoad.com` at Vercel | `todo` | DNS steps in `HOSTING.md`, written against the surveyed current state. Add an apex `A`, replace the dead `www` CNAME, **leave the Mailgun `MX`/`TXT` records alone.** Not needed to develop — Vercel's own URL works meanwhile |
 | S4 | Twenty to forty labelled garment photos | `todo` | Blocks Phase 7 only. Format and priorities in `PLAN.md` |
 | S5 | Verdict band thresholds | `blocked` | Hers to decide, in Phase 7, against the accuracy suite. Do not guess |
 | S6 | Choose a licence | `todo` | Affects whether fixture images can be committed to a public repo |
