@@ -64,8 +64,12 @@ Steps 1 to 3 are Shannon's; step 4 onward is the agent's. Tracked as `S1`–`S3`
 
 ### 1. Create the repository
 
-Named **`hueristic`**, lowercase. Then send the exact GitHub username — it is needed to connect
-Vercel.
+GitHub account is **`poncho-boy`**. Create the repository named **`hueristic`**, lowercase, so
+it lands at `github.com/poncho-boy/hueristic`.
+
+Under the abandoned GitHub Pages plan the account name would have shaped the public URL. On
+Vercel it does not: the username only identifies the repository to connect. The app's path comes
+from the Next route, not from the repo owner.
 
 ### 2. Connect Vercel
 

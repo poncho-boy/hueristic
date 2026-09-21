@@ -19,8 +19,9 @@ reads nothing else.
   is actually needed.
 - **Outstanding in Phase 0:** Vercel connection (needs Shannon), and visual-regression baselines
   (need generating from CI's container). Both noted in `BACKLOG.md` items 6 and 8.
-- **Blocked on Shannon:** GitHub username, the `hueristic` repo, connecting Vercel, DNS.
-  `BACKLOG.md` items S1 to S3. None of it blocks Phase 1.
+- **Blocked on Shannon:** creating `github.com/poncho-boy/hueristic`, connecting Vercel, DNS.
+  `BACKLOG.md` items S2 and S3. The GitHub account is `poncho-boy` (S1, done). None of this
+  blocks Phase 1.
 - **DNS is surveyed but untouched.** Current-state table in `HOSTING.md`. The important finding:
   the domain carries live Mailgun email records that must not be disturbed.
 - **Nothing has been tried and failed yet.** `DEAD-ENDS.md` is empty.
