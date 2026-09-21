@@ -4,9 +4,9 @@ Hueristic answers one question about one garment: **should I buy this?** You pic
 colour season yourself, drop in a photo of an item, and the app tells you how well that
 item's colours fit your palette. Everything runs on your device.
 
-**Status: Phase 0 complete.** Next 16 app with the landing page and app shell, unit and
-end-to-end test harnesses, accessibility checks, and CI. No product logic yet — the drop zone,
-the profile, and the colour pipeline are Phases 1 to 3. See `docs/PLAN.md`.
+**Status: Phase 1 complete.** Next 16 app, deployed nowhere yet. You can declare a colour season
+and it is remembered in this browser. Test harnesses, accessibility checks, and CI are in place.
+The drop zone and the colour pipeline are Phases 2 and 3. See `docs/PLAN.md`.
 
 ---
 

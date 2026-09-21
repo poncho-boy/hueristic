@@ -30,7 +30,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | # | Item | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Next app with TypeScript and Tailwind, dev server on port 43117 | `done` | Next 16, React 19, Tailwind 4 |
-| 2 | shadcn/ui initialised | `todo` | **Deferred to Phase 1 on purpose.** `shadcn init` rewrites `globals.css` with its own token set, which would collide with the palette and the contrast test. Initialise it when the season picker actually needs a Dialog or Select, and reconcile the themes deliberately rather than by overwrite |
+| 2 | shadcn/ui initialised | `todo` | Deferred twice now, and worth re-examining rather than assuming. `shadcn init` rewrites `globals.css` with its own token set, which would collide with the palette and its contrast test. Phase 1 turned out not to need it: the picker is four buttons and the platform handles the rest. Its real value starts at the first overlay with focus management — the consent modal in Phase 8, or a region editor in Phase 6. Initialise it there, and reconcile the two theme systems deliberately rather than by overwrite |
 | 3 | Vitest and Testing Library configured | `done` | Plus a harness smoke test so config rot fails loudly |
 | 4 | Playwright configured, running against a production build | `done` | Desktop and mobile projects |
 | 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container |
@@ -45,7 +45,7 @@ Detail lives in `PLAN.md`; this is the checklist.
 
 | # | Item | Phase | Status |
 | --- | --- | --- | --- |
-| 10 | Profile object, local-storage persistence, season picker, header chip | 1 | `todo` |
+| 10 | Profile object, local-storage persistence, season picker, header chip | 1 | `done` |
 | 11 | Image intake: drop, paste, file, camera — one code path | 2 | `todo` |
 | 12 | Sanitiser: EXIF strip, orientation, downscale | 2 | `todo` |
 | 13 | Colour space conversions and distance metric | 3 | `todo` |

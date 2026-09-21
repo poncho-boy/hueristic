@@ -10,21 +10,72 @@ reads nothing else.
 
 ## State of the world
 
-**Updated:** 21 Sep 2026 (second entry of the day)
+**Updated:** 21 Sep 2026 (third entry of the day)
 
-- **Phase:** Phase 0 done bar two items. The app runs: Next 16, landing page at `/`, shell at
-  `/hueristic`, unit and E2E harnesses, axe checks, CI. No product logic yet.
-- **Next action:** Phase 1 — the profile object, local-storage persistence, and the season
-  picker. Initialise shadcn/ui at the same time, since that is when the first Dialog or Select
-  is actually needed.
-- **Outstanding in Phase 0:** Vercel connection (needs Shannon), and visual-regression baselines
-  (need generating from CI's container). Both noted in `BACKLOG.md` items 6 and 8.
+- **Phase:** Phase 1 done. You can open the app, declare a season, and have it remembered. 59
+  unit tests and 26 end-to-end tests, all green.
+- **Next action:** Phase 2 — image intake (drop, paste, file, camera, all reaching one code
+  path) and the sanitiser that strips EXIF, normalises orientation, and downscales.
+- **Outstanding from Phase 0:** Vercel connection (needs Shannon), and visual-regression
+  baselines (need generating from CI's container). `BACKLOG.md` items 6 and 8.
 - **Blocked on Shannon:** creating `github.com/poncho-boy/hueristic`, connecting Vercel, DNS.
   `BACKLOG.md` items S2 and S3. The GitHub account is `poncho-boy` (S1, done). None of this
-  blocks Phase 1.
+  blocks Phase 2.
 - **DNS is surveyed but untouched.** Current-state table in `HOSTING.md`. The important finding:
   the domain carries live Mailgun email records that must not be disturbed.
-- **Nothing has been tried and failed yet.** `DEAD-ENDS.md` is empty.
+- **One dead end recorded:** the radio-group season picker. Read it before touching that
+  component.
+
+---
+
+## 21 Sep 2026 — Phase 1: you can tell it your season, and it remembers
+
+The app now does something. First visit asks which of the four seasons you are, with the axes
+spelled out on each card; after that the header carries your season and the picker is one tap
+away. No account, nothing on a server, and the season never appears in the URL — a link you send
+someone carries nothing about you.
+
+Three things went wrong in instructive ways, and all three were worth the time.
+
+**The storage test found a bug that would have made the app unusable for some people.** I wrote
+a test for local storage throwing — Safari in private mode and blocked site data both raise on
+access rather than returning null — expecting to confirm it degraded gracefully. It did not. The
+store derived its state from storage on every read, so when the write failed the state reverted
+immediately: you would tap Autumn and watch nothing happen, forever. Not "forgetful", *broken*.
+The fix is to hold the session's profile in memory, seeded from storage, so a failed write
+degrades to "we will not remember you next visit" — which is the right cost.
+
+**The accessibility test killed my picker design.** I built it as a native radio group, which is
+the textbook control for choosing one of four and gives arrow-key navigation for free. It is
+unusable by keyboard here, and the reason is interesting: choosing a season immediately advances
+past the picker, so the *first* arrow press commits a season and closes the view. A keyboard
+user can never browse the options. Invisible to a pointer user, and invisible to axe too, since
+the markup is perfectly valid — it took an end-to-end test that actually pressed a key.
+
+The underlying mistake was a mismatch between the control and the interaction. Radios model a
+pending value inside a form, where moving the selection is free and submitting is the
+commitment. Here the selection *is* the commitment. That is a button. It is written up properly
+in `DEAD-ENDS.md`, including the condition that would make radios right again.
+
+**Looking at the running app found what the tests could not.** The suite was fully green while
+the dev server was quietly serving a page that never hydrated — it was rejecting requests with a
+bare-IP host, so client JavaScript never loaded and the picker never appeared. End-to-end tests
+run against the production build, so they never saw it. Worth remembering: a green suite says
+the thing it tests works, not that the thing you are looking at works.
+
+That same look turned up a real flash of the wrong screen. The server was rendering the main
+view and the client was flipping to the picker on first visit. Whether to show the picker
+depends on local storage, which the server cannot see, so it now renders a quiet placeholder and
+commits to neither.
+
+**Still no shadcn.** Phase 0 deferred it to Phase 1, and Phase 1 did not need it — the picker is
+four buttons and the platform does the rest. Rather than install it on schedule, I have written
+down where its value actually begins: the first overlay that needs focus management, which is
+the consent modal in Phase 8 or a region editor in Phase 6. Two deferrals is the point at which
+it stops being a delay and becomes a decision, so it is worth saying out loud.
+
+**Next.** Phase 2: image intake, and the sanitiser that strips EXIF before anything else touches
+the file.
 
 ---
 
