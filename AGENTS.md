@@ -4,8 +4,9 @@ Hueristic answers one question about one garment: **should I buy this?** You pic
 colour season yourself, drop in a photo of an item, and the app tells you how well that
 item's colours fit your palette. Everything runs on your device.
 
-**Status: pre-code.** This repo currently contains only planning and memory artifacts.
-No application code, no build, no tests yet. See `docs/PLAN.md` for what gets built first.
+**Status: Phase 0 complete.** Next 16 app with the landing page and app shell, unit and
+end-to-end test harnesses, accessibility checks, and CI. No product logic yet — the drop zone,
+the profile, and the colour pipeline are Phases 1 to 3. See `docs/PLAN.md`.
 
 ---
 
@@ -71,16 +72,19 @@ test instead of writing it down. A stale doc lies quietly; a stale test fails lo
 
 ## Commands
 
-None yet — there is no application code. This table gets filled in during Phase 0
-(see `docs/PLAN.md`).
-
 | Task | Command |
 | --- | --- |
-| Install | _TBD_ |
-| Dev server | _TBD_ |
-| Unit tests | _TBD_ |
-| E2E tests | _TBD_ |
-| Typecheck + lint | _TBD_ |
+| Install | `npm ci` |
+| Dev server | `npm run dev` (port 43117) |
+| Unit + component tests | `npm test` (`npm run test:watch` while working) |
+| E2E + accessibility | `npm run test:e2e` |
+| Visual regression | `npm run test:visual` (not in CI yet — see `BACKLOG.md` item 8) |
+| Typecheck | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Production build | `npm run build` |
+
+`npm run typecheck` runs `next typegen` first: Next 16 generates route types during the build, so
+a bare `tsc` fails on a clean checkout. E2E runs against a production build, not the dev server.
 
 ---
 

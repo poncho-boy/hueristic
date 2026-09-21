@@ -10,18 +10,73 @@ reads nothing else.
 
 ## State of the world
 
-**Updated:** 21 Sep 2026
+**Updated:** 21 Sep 2026 (second entry of the day)
 
-- **Phase:** pre-Phase-0. Planning and memory artifacts only. No application code, no build,
-  no tests, nothing deployed. Unchanged since 3 Sep.
-- **Next action:** Phase 0 in `PLAN.md` — scaffold the Next app, wire up CI, get a landing page
-  and app shell live. **This is not blocked**; see below.
-- **Blocked on Shannon:** her exact GitHub username, creating the `hueristic` repo, connecting
-  Vercel, and the DNS records. `BACKLOG.md` items S1 to S3. None of it blocks scaffolding —
-  that work can land on the branch now and be pushed to the repo when it exists.
-- **DNS is surveyed but untouched.** See the current-state table in `HOSTING.md`. The important
-  finding: the domain carries live Mailgun email records that must not be disturbed.
+- **Phase:** Phase 0 done bar two items. The app runs: Next 16, landing page at `/`, shell at
+  `/hueristic`, unit and E2E harnesses, axe checks, CI. No product logic yet.
+- **Next action:** Phase 1 — the profile object, local-storage persistence, and the season
+  picker. Initialise shadcn/ui at the same time, since that is when the first Dialog or Select
+  is actually needed.
+- **Outstanding in Phase 0:** Vercel connection (needs Shannon), and visual-regression baselines
+  (need generating from CI's container). Both noted in `BACKLOG.md` items 6 and 8.
+- **Blocked on Shannon:** GitHub username, the `hueristic` repo, connecting Vercel, DNS.
+  `BACKLOG.md` items S1 to S3. None of it blocks Phase 1.
+- **DNS is surveyed but untouched.** Current-state table in `HOSTING.md`. The important finding:
+  the domain carries live Mailgun email records that must not be disturbed.
 - **Nothing has been tried and failed yet.** `DEAD-ENDS.md` is empty.
+
+---
+
+## 21 Sep 2026 — Phase 0: the app runs
+
+Eight commits, and there is now something to look at. Next 16 with React 19 and Tailwind 4, a
+landing page at `/`, the app shell at `/hueristic`, unit and end-to-end harnesses, accessibility
+checks, and CI. Everything green.
+
+**The accessibility harness earned its place in the first five minutes.** I added axe checks
+expecting them to pass trivially on a page with about forty words on it. They failed: the faint
+grey I had picked for secondary text was 2.84:1 against the paper background, where 4.5:1 is
+required. Chasing that turned up a second one the scan could not have caught — the accent colour
+used on link hover was 4.43:1, failing by a hair, and only visible in a state axe never enters.
+
+This matters more here than it would elsewhere. `D-13` cut the explanatory sentences from the
+result card, which means the labels on the three axis meters carry the *entire* explanation of a
+verdict. Illegible labels would make the verdict unreadable. So the fix ships with a test that
+parses `globals.css` directly and asserts contrast for every text token against every
+background — reading the real stylesheet rather than a copy, so it cannot drift from what ships.
+A good example of `D-20`: that constraint could have been a note in a style guide that nobody
+reads, and instead it fails the build.
+
+**Two judgement calls worth flagging**, both deferrals rather than additions.
+
+I did not initialise shadcn/ui, even though Phase 0 listed it. `shadcn init` rewrites
+`globals.css` with its own token set, which would collide with the warm palette and the contrast
+test I had just written — and nothing needs a shadcn primitive yet. Better to initialise it in
+Phase 1, when the season picker genuinely wants a Dialog or Select, and reconcile the two theme
+systems deliberately instead of by overwrite.
+
+I also left visual regression out of CI. The tests are written and runnable, but screenshot
+baselines have to be generated in the same environment that checks them, and there is no Docker
+in this box to reproduce CI's pinned Playwright container. Committing baselines rendered here
+would have produced a permanently red build, which is worse than not having the check. The fix
+is straightforward — generate them from a CI run, commit, then add the step — and it is written
+down in `BACKLOG.md` item 8. The performance budget is deferred for a plainer reason: there is no
+scoring pipeline yet, and a budget measuring nothing is theatre.
+
+**Surprises from the tooling.** Next 16 appends its own block to `AGENTS.md` on every `next dev`.
+It appends rather than overwrites, so the curated file survived, and the content is actually
+relevant to a repo that expects many agent sessions — so it is committed rather than disabled.
+Separately, `tsc --noEmit` fails on a clean checkout because Next 16 generates route types during
+the build, so `typecheck` runs `next typegen` first.
+
+**A design note that became a decision.** The scaffold ships a dark mode by default and I removed
+it, which needed recording as `D-21` because it otherwise looks like an oversight a future
+session would helpfully "fix". A colour appears different depending on what surrounds it, so an
+app whose whole job is judging whether a colour is too warm or too bright cannot let its own
+theme move that judgement.
+
+**Next.** Phase 1: the profile object, local-storage persistence, and the season picker — the
+first piece of this that a person can actually use.
 
 ---
 

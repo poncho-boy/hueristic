@@ -25,19 +25,19 @@ These cannot proceed without her, and nothing else should wait on them.
 
 ---
 
-## Now — Phase 0
+## Phase 0 — essentially done
 
-| # | Item | Status |
-| --- | --- | --- |
-| 1 | Next app with TypeScript and Tailwind, dev server on port 43117 | `todo` |
-| 2 | shadcn/ui initialised | `todo` |
-| 3 | Vitest and Testing Library configured | `todo` |
-| 4 | Playwright configured, running against a production build | `todo` |
-| 5 | GitHub Actions: typecheck, lint, unit, E2E | `todo` |
-| 6 | Vercel connected, deploying on push | `todo` |
-| 7 | Landing page at `/`, app shell at `/hueristic` | `todo` |
-| 8 | Visual regression, performance budget, and axe harnesses in place | `todo` |
-| 9 | Fill in the command tables in `AGENTS.md` and `README.md` | `todo` |
+| # | Item | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Next app with TypeScript and Tailwind, dev server on port 43117 | `done` | Next 16, React 19, Tailwind 4 |
+| 2 | shadcn/ui initialised | `todo` | **Deferred to Phase 1 on purpose.** `shadcn init` rewrites `globals.css` with its own token set, which would collide with the palette and the contrast test. Initialise it when the season picker actually needs a Dialog or Select, and reconcile the themes deliberately rather than by overwrite |
+| 3 | Vitest and Testing Library configured | `done` | Plus a harness smoke test so config rot fails loudly |
+| 4 | Playwright configured, running against a production build | `done` | Desktop and mobile projects |
+| 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container |
+| 6 | Vercel connected, deploying on push | `blocked` | Needs `S1`–`S2` |
+| 7 | Landing page at `/`, app shell at `/hueristic` | `done` | |
+| 8 | Visual regression, performance budget, and axe harnesses | `partial` | Axe is in CI and caught a real contrast bug immediately. Visual regression is written but **out of CI**: baselines must be generated in the same environment that checks them, and there is no Docker here to reproduce CI's pinned container. Generate them from a CI run, commit them, then add `test:visual` to the workflow. Performance budget deferred to Phase 3 — there is no scoring pipeline to measure, and a budget over nothing is theatre |
+| 9 | Fill in the command tables in `AGENTS.md` and `README.md` | `done` | |
 
 ## Next — Phases 1 through 7
 

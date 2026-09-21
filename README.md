@@ -11,12 +11,13 @@ It runs entirely in your browser. Your photos are never uploaded.
 
 ## Status
 
-**Pre-code.** This repository currently contains planning and project-memory artifacts only:
-no application code, no build, no tests. That is deliberate — the design was worked out before
-any code was written, and it is all recorded in `docs/`.
+**Phase 0 complete.** There is a running Next.js app with a landing page and the app shell,
+test harnesses for unit, end-to-end and accessibility checks, and CI. There is no product logic
+yet: choosing a season, reading a photo, and scoring its colours are Phases 1 to 3.
 
-Start with [`docs/PLAN.md`](docs/PLAN.md) for what gets built, in what order, and how it will
-be tested.
+The design was worked out in full before any code was written, and it is all recorded in
+`docs/`. Start with [`docs/PLAN.md`](docs/PLAN.md) for what gets built, in what order, and how
+it will be tested.
 
 ## Why it works this way
 
@@ -57,8 +58,27 @@ you know what to look for instead.
 
 ## Running it locally
 
-Nothing to run yet. This section gets filled in during Phase 0, along with the command table
-in `AGENTS.md`.
+Requires Node 22 or newer.
+
+```bash
+npm ci
+npm run dev
+```
+
+Then open [http://localhost:43117](http://localhost:43117). The app itself lives at
+`/hueristic`; the root is the landing page.
+
+| Task | Command |
+| --- | --- |
+| Unit and component tests | `npm test` |
+| End-to-end and accessibility | `npm run test:e2e` |
+| Visual regression | `npm run test:visual` |
+| Typecheck | `npm run typecheck` |
+| Lint | `npm run lint` |
+| Production build | `npm run build` |
+
+End-to-end tests build the app and run against the production server rather than the dev
+server, so a path that only breaks in production fails locally too.
 
 ## Licence
 

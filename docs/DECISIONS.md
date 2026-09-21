@@ -37,6 +37,7 @@ code existed. See `DESIGN-CONVERSATION.md` for the narrative version.
 | D-18 | Evaluate one garment at a time | Accepted |
 | D-19 | One logical change per commit, tests included | Accepted |
 | D-20 | Prefer an executable test over a written note | Accepted |
+| D-21 | No dark mode | Accepted |
 
 ---
 
@@ -525,3 +526,28 @@ fixture, not a paragraph.
 **Consequences.** A stale doc lies quietly; a stale test fails loudly. `DEAD-ENDS.md` is
 therefore reserved for things that genuinely cannot be a test — approaches abandoned, ideas that
 did not pan out, reasoning that would otherwise be repeated.
+
+---
+
+## D-21 — No dark mode
+
+**Status:** Accepted. Established 21 Sep 2026 during Phase 0.
+
+**Context.** The Next scaffold ships a `prefers-color-scheme` dark variant by default, so this
+had to be either kept or deliberately removed.
+
+**Decision.** Removed. The app is light-only, on a warm near-neutral background, and the chrome
+stays desaturated so the garment's colours are the only saturated thing on screen.
+
+**Rejected.** Honouring `prefers-color-scheme`, and offering a manual toggle.
+
+**Consequences.** The reason is perceptual rather than stylistic: a colour appears different
+depending on what surrounds it (simultaneous contrast), so the same swatch shown on a dark
+background reads as lighter and more saturated than on a light one. An app whose entire purpose
+is judging whether a colour is too warm, too dark, or too bright cannot let its own theme shift
+that judgement. A dark mode would need the evaluation surface held light regardless, at which
+point it is a worse version of not having one.
+
+This is the kind of decision a future session would otherwise "fix" as an oversight. It is not an
+oversight. If dark mode is ever revisited, the swatch comparison and meter areas must stay on a
+fixed light surface.
