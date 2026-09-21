@@ -9,7 +9,10 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "start:e2e": "next start --port 43118",
+    "test:e2e": "playwright test --project=chromium --project=mobile-chromium",
+    "test:visual": "playwright test --project=visual"
   },
   "dependencies": {
     "next": "16.3.5",
@@ -17,6 +20,8 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
