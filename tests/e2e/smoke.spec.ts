@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { chooseSeason } from "./helpers";
+
 test.describe("the deployed app", () => {
   test("serves the landing page", async ({ page }) => {
     await page.goto("/");
@@ -15,8 +17,38 @@ test.describe("the deployed app", () => {
 
     await expect(page).toHaveURL(/\/hueristic$/);
     await expect(
+      page.getByRole("heading", { level: 1, name: "Which colour season are you?" }),
+    ).toBeVisible();
+  });
+
+  test("remembers the season across a reload, with no account", async ({
+    page,
+  }) => {
+    await page.goto("/hueristic");
+    await chooseSeason(page, "Autumn");
+
+    await expect(
       page.getByRole("heading", { level: 1, name: "Should I buy this?" }),
     ).toBeVisible();
+
+    await page.reload();
+
+    // The picker does not reappear, and the chip still names the season.
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Should I buy this?" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /currently Autumn/i }),
+    ).toBeVisible();
+  });
+
+  test("keeps the season out of the URL, so a shared link carries nothing", async ({
+    page,
+  }) => {
+    await page.goto("/hueristic");
+    await chooseSeason(page, "Winter");
+
+    await expect(page).toHaveURL(/\/hueristic$/);
   });
 
   test("serves /hueristic directly, with its own title", async ({ page }) => {
@@ -27,6 +59,20 @@ test.describe("the deployed app", () => {
     await expect(page.getByRole("contentinfo")).toContainText(
       /never uploaded/i,
     );
+  });
+
+  test("does not flash the wrong season while hydrating", async ({ page }) => {
+    // The chip reserves its space and stays blank until storage has been read,
+    // so a returning visitor never sees "No season chosen yet" first.
+    await page.goto("/hueristic");
+    await chooseSeason(page, "Spring");
+
+    await page.reload();
+
+    await expect(page.getByText("No season chosen yet")).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /currently Spring/i }),
+    ).toBeVisible();
   });
 
   test("loads every asset it asks for", async ({ page }) => {
