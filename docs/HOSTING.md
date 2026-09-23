@@ -35,7 +35,7 @@ writes through to those nameservers.
 ## Current DNS state
 
 Observed 21 Sep 2026 by public DNS query, before any changes. Re-check with the commands in
-[Verify](#4-verify) rather than trusting this snapshot.
+[Verify](#verify) rather than trusting this snapshot.
 
 | Record | Value | What it means |
 | --- | --- | --- |
@@ -58,26 +58,55 @@ record being *replaced* is the `www` CNAME, which currently points at a Google-h
 
 ---
 
+## Where the code lives
+
+**Cursor Origin, not GitHub:** [`shannon-goad/hueristic`](https://cursor.com/codebase/shannon-goad/hueristic),
+private. Clone it with the Origin CLI (`origin repo clone shannon-goad/hueristic`);
+see the [CLI docs](https://cursor.com/docs/origin/cli).
+
+This matters because **Vercel's "Import Git Repository" list only shows GitHub, GitLab, and
+Bitbucket repos** — an Origin repository will never appear there, no matter how long you wait.
+That is not a sync delay. The link is made instead through Cursor's Publish flow (or the Vercel
+MCP's `create_git_project` with `provider: cursor-origin`), which produces a normal Vercel
+project with normal deploy-on-push behaviour.
+
+Shannon's GitHub account is `poncho-boy`, but **GitHub is not part of this deployment at all**.
+There is no mirror and none is needed.
+
+## Deployment, as built
+
+Done 23 Sep 2026.
+
+| | |
+| --- | --- |
+| Vercel project | `hueristic` |
+| Team | `poncho-boy` (`team_XcT3D0Nd6OH9yyQkDkOVAvTf`), Hobby plan |
+| Project ID | `prj_p7Ce5Pnmz5kDPdaKGxAGLppqjODf` |
+| Git link | `cursor-origin` → `shannon-goad/hueristic` |
+| Production branch | `main` |
+| Aliases | `hueristic.vercel.app`, `hueristic-poncho-boy.vercel.app`, `hueristic-git-main-poncho-boy.vercel.app` |
+
+Commits to `main` deploy automatically. The Hobby plan did not block linking an Origin
+repository here; the documented restriction applies to Cursor *team* accounts.
+
+### Deployment protection
+
+New projects inherit the team's default protection, which here is **Vercel Authentication**:
+anyone not logged into the Vercel account is redirected to a Vercel login page rather than the
+site. The deployment is healthy — this is a visibility setting, not a build problem — but it
+means the site is not public.
+
+**This must be turned off before DNS is pointed at the domain**, or visitors to
+`shannongoad.com` will land on a Vercel login screen. Vercel dashboard: Project → Settings →
+Deployment Protection → Vercel Authentication → disable. Via the API: `update_project` with
+`ssoProtection: null`.
+
 ## Setup runbook
 
-Steps 1 to 3 are Shannon's; step 4 onward is the agent's. Tracked as `S1`–`S3` in `BACKLOG.md`.
+Tracked as `S1`–`S3` in `BACKLOG.md`. The repository and the Vercel project both exist now, so
+only the domain step remains.
 
-### 1. Create the repository
-
-GitHub account is **`poncho-boy`**. Create the repository named **`hueristic`**, lowercase, so
-it lands at `github.com/poncho-boy/hueristic`.
-
-Under the abandoned GitHub Pages plan the account name would have shaped the public URL. On
-Vercel it does not: the username only identifies the repository to connect. The app's path comes
-from the Next route, not from the repo owner.
-
-### 2. Connect Vercel
-
-Sign in to Vercel with GitHub, import the `hueristic` repository, and accept the detected Next.js
-defaults. Vercel deploys on every push to the default branch and gives every other branch a
-preview URL.
-
-### 3. Point the domain at Vercel
+### Point the domain at Vercel
 
 In the Vercel project: **Settings → Domains → Add**, and add both `shannongoad.com` and
 `www.shannongoad.com`.
@@ -109,7 +138,7 @@ a trailing dot in a CNAME value, leave it: it marks a fully-qualified name and i
 HTTPS needs no action; Vercel provisions and renews the certificate once DNS resolves. Propagation
 can take up to 24 hours, so a certificate warning on the first day is expected rather than broken.
 
-### 4. Verify
+### Verify
 
 ```bash
 dig shannongoad.com +noall +answer -t A

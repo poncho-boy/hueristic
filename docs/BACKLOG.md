@@ -17,8 +17,8 @@ These cannot proceed without her, and nothing else should wait on them.
 | # | Item | Status | Notes |
 | --- | --- | --- | --- |
 | S1 | GitHub username, exact | `done` | **`poncho-boy`** |
-| S2 | Create the `hueristic` repo | `todo` | Lowercase, at `github.com/poncho-boy/hueristic`. Confirmed not to exist yet. See `HOSTING.md` |
-| S3 | Point `shannongoad.com` at Vercel | `todo` | DNS steps in `HOSTING.md`, written against the surveyed current state. Add an apex `A`, replace the dead `www` CNAME, **leave the Mailgun `MX`/`TXT` records alone.** Not needed to develop — Vercel's own URL works meanwhile |
+| S2 | Create the `hueristic` repo | `done` | Created on **Cursor Origin**, not GitHub: `shannon-goad/hueristic`, private. GitHub is not part of the deployment |
+| S3 | Point `shannongoad.com` at Vercel | `todo` | **Turn off Vercel Authentication first** or visitors get a Vercel login page. See `HOSTING.md`. DNS steps in `HOSTING.md`, written against the surveyed current state. Add an apex `A`, replace the dead `www` CNAME, **leave the Mailgun `MX`/`TXT` records alone.** Not needed to develop — Vercel's own URL works meanwhile |
 | S4 | Twenty to forty labelled garment photos | `todo` | Blocks Phase 7 only. Format and priorities in `PLAN.md` |
 | S5 | Verdict band thresholds | `blocked` | Hers to decide, in Phase 7, against the accuracy suite. Do not guess |
 | S6 | Choose a licence | `todo` | Affects whether fixture images can be committed to a public repo |
@@ -34,7 +34,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | 3 | Vitest and Testing Library configured | `done` | Plus a harness smoke test so config rot fails loudly |
 | 4 | Playwright configured, running against a production build | `done` | Desktop and mobile projects |
 | 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container |
-| 6 | Vercel connected, deploying on push | `blocked` | Needs `S1`–`S2` |
+| 6 | Vercel connected, deploying on push | `done` | Project `hueristic` on team `poncho-boy`, linked via `cursor-origin`. Commits to `main` deploy automatically |
 | 7 | Landing page at `/`, app shell at `/hueristic` | `done` | |
 | 8 | Visual regression, performance budget, and axe harnesses | `partial` | Axe is in CI and caught a real contrast bug immediately. Visual regression is written but **out of CI**: baselines must be generated in the same environment that checks them, and there is no Docker here to reproduce CI's pinned container. Generate them from a CI run, commit them, then add `test:visual` to the workflow. Performance budget deferred to Phase 3 — there is no scoring pipeline to measure, and a budget over nothing is theatre |
 | 9 | Fill in the command tables in `AGENTS.md` and `README.md` | `done` | |

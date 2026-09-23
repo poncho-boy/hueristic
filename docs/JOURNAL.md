@@ -10,21 +10,51 @@ reads nothing else.
 
 ## State of the world
 
-**Updated:** 21 Sep 2026 (third entry of the day)
+**Updated:** 23 Sep 2026
 
-- **Phase:** Phase 1 done. You can open the app, declare a season, and have it remembered. 59
-  unit tests and 26 end-to-end tests, all green.
-- **Next action:** Phase 2 — image intake (drop, paste, file, camera, all reaching one code
-  path) and the sanitiser that strips EXIF, normalises orientation, and downscales.
-- **Outstanding from Phase 0:** Vercel connection (needs Shannon), and visual-regression
-  baselines (need generating from CI's container). `BACKLOG.md` items 6 and 8.
-- **Blocked on Shannon:** creating `github.com/poncho-boy/hueristic`, connecting Vercel, DNS.
-  `BACKLOG.md` items S2 and S3. The GitHub account is `poncho-boy` (S1, done). None of this
-  blocks Phase 2.
-- **DNS is surveyed but untouched.** Current-state table in `HOSTING.md`. The important finding:
-  the domain carries live Mailgun email records that must not be disturbed.
+- **Phase:** Phase 1 done and **deployed**. Live at `hueristic-poncho-boy.vercel.app`, though
+  currently behind Vercel Authentication — see below.
+- **Next action:** Phase 2 — image intake and the EXIF-stripping sanitiser.
+- **Repository:** Cursor Origin, `shannon-goad/hueristic`, private. **Not GitHub.**
+- **Deployment:** Vercel project `hueristic` on team `poncho-boy`, linked through
+  `cursor-origin`. Commits to `main` deploy automatically. Details in `HOSTING.md`.
+- **Open on Shannon:** whether to disable Vercel Authentication (the site is logged-in-only
+  until then), and the DNS records. `BACKLOG.md` `S3`.
+- **DNS untouched.** The Mailgun `MX`/`TXT` records must stay.
 - **One dead end recorded:** the radio-group season picker. Read it before touching that
   component.
+
+---
+
+## 23 Sep 2026 — Deployed, with a gate in front of it
+
+The app is on Vercel and deploying on every push to `main`. Build took about thirty seconds and
+Next.js was detected without configuration.
+
+**The interesting wrinkle is where the repository lives.** It was created on Cursor Origin
+rather than GitHub, and Vercel's "Import Git Repository" list only reads from GitHub, GitLab,
+and Bitbucket — so the repo simply never appears there. Shannon went looking for it and waited,
+which is the natural thing to do and would never have worked. The link is made a different way
+entirely, through Cursor's Publish flow or `create_git_project` with `provider: cursor-origin`,
+and the result is an ordinary Vercel project with ordinary deploy-on-push.
+
+I had told her earlier that skipping GitHub meant losing deploy-on-push and that a GitHub mirror
+might eventually be needed. That was wrong twice over, and it is worth recording so the idea
+does not come back: Origin links to Vercel natively and auto-deploys, so **there is no reason to
+mirror to GitHub at all.**
+
+Also worth noting, since the documented restriction says otherwise: linking an Origin repository
+from a **Hobby** Vercel team worked. That restriction applies to Cursor *team* accounts, not
+personal ones.
+
+**The deployment is gated.** New projects inherit the team's default protection, which here is
+Vercel Authentication, so anyone not logged into Shannon's Vercel account gets a login page
+instead of the site. The app itself is fine — I fetched it through the gate and the markup is
+exactly right — but this has to be turned off before DNS points at the domain, or visitors to
+`shannongoad.com` will land on a Vercel login screen. Left it as her call rather than changing a
+protection setting unasked; it is one call either way and it is written up in `HOSTING.md`.
+
+**No code this session.** Phase 2 is next.
 
 ---
 
