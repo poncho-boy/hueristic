@@ -70,8 +70,14 @@ That is not a sync delay. The link is made instead through Cursor's Publish flow
 MCP's `create_git_project` with `provider: cursor-origin`), which produces a normal Vercel
 project with normal deploy-on-push behaviour.
 
-Shannon's GitHub account is `poncho-boy`, but **GitHub is not part of this deployment at all**.
-There is no mirror and none is needed.
+Shannon's GitHub account is `poncho-boy`, and as of 5 Dec 2026 `poncho-boy/hueristic` does not
+exist yet — GitHub is not currently part of this deployment.
+
+**Migrating off Cursor:** if Shannon leaves Cursor and moves her workflow to Gemini, the
+canonical repository should be pushed to `github.com/poncho-boy/hueristic` (preserving full git
+history) and Vercel's Git link switched from `cursor-origin` to GitHub in Project Settings → Git.
+Moving to GitHub also brings `.github/workflows/ci.yml` online — it has never actually run while
+the repo lived on Origin. Full migration steps are in `docs/HANDOFF.md`.
 
 ## Deployment, as built
 

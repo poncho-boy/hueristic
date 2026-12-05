@@ -11,9 +11,10 @@ It runs entirely in your browser. Your photos are never uploaded.
 
 ## Status
 
-**Phase 0 complete.** There is a running Next.js app with a landing page and the app shell,
-test harnesses for unit, end-to-end and accessibility checks, and CI. There is no product logic
-yet: choosing a season, reading a photo, and scoring its colours are Phases 1 to 3.
+**Phase 1 complete, deployed to Vercel.** There is a running Next.js app with a landing page at
+`/` and the app at `/hueristic`. You can declare your colour season and it is remembered in this
+browser, with unit, end-to-end, and accessibility test harnesses and a GitHub Actions workflow in
+place. The drop zone, image sanitiser, and colour pipeline are Phases 2 and 3.
 
 The design was worked out in full before any code was written, and it is all recorded in
 `docs/`. Start with [`docs/PLAN.md`](docs/PLAN.md) for what gets built, in what order, and how
@@ -54,6 +55,7 @@ you know what to look for instead.
 | [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) | Approaches that were tried and did not work |
 | [`docs/DESIGN-CONVERSATION.md`](docs/DESIGN-CONVERSATION.md) | The narrative of how the design was reached |
 | [`docs/HOSTING.md`](docs/HOSTING.md) | Deploy target, DNS setup, manual steps |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Point-in-time Cursor → Gemini migration briefing |
 | [`docs/WORKING-AGREEMENT.md`](docs/WORKING-AGREEMENT.md) | Collaboration preferences |
 
 ## Running it locally

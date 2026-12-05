@@ -10,19 +10,69 @@ reads nothing else.
 
 ## State of the world
 
-**Updated:** 23 Sep 2026
+**Updated:** 5 Dec 2026
 
-- **Phase:** Phase 1 done and **deployed**. Live at `hueristic-poncho-boy.vercel.app`, though
-  currently behind Vercel Authentication — see below.
-- **Next action:** Phase 2 — image intake and the EXIF-stripping sanitiser.
-- **Repository:** Cursor Origin, `shannon-goad/hueristic`, private. **Not GitHub.**
-- **Deployment:** Vercel project `hueristic` on team `poncho-boy`, linked through
-  `cursor-origin`. Commits to `main` deploy automatically. Details in `HOSTING.md`.
-- **Open on Shannon:** whether to disable Vercel Authentication (the site is logged-in-only
-  until then), and the DNS records. `BACKLOG.md` `S3`.
-- **DNS untouched.** The Mailgun `MX`/`TXT` records must stay.
-- **One dead end recorded:** the radio-group season picker. Read it before touching that
-  component.
+- **Phase:** Phase 1 done and **deployed**. Live at `hueristic-poncho-boy.vercel.app`, still
+  behind Vercel Authentication (re-verified 5 Dec). Typecheck, lint, and all 59 unit tests pass
+  on a clean `npm ci`; 26 Playwright E2E/a11y tests exist.
+- **Migration in progress:** Shannon is moving the workflow off Cursor to Gemini. Added
+  `GEMINI.md` at the repo root and a point-in-time briefing in `docs/HANDOFF.md`.
+- **Next action (Shannon):** migrate the git repo from Cursor Origin (`shannon-goad/hueristic`)
+  to GitHub (`poncho-boy/hueristic`) and reconnect Vercel's Git integration (`BACKLOG.md` `S7`).
+- **Next action (code):** Phase 2 — image intake and the EXIF-stripping sanitiser.
+- **Repository:** currently Cursor Origin, `shannon-goad/hueristic`, private. `poncho-boy/hueristic`
+  on GitHub does not exist yet (404 as of 5 Dec).
+- **Deployment:** Vercel project `hueristic` on team `poncho-boy`, currently linked through
+  `cursor-origin`. Details in `HOSTING.md`.
+- **Open on Shannon:** `S7` (Origin → GitHub + Vercel reconnect), `S3` (disable Vercel
+  Authentication, then point `shannongoad.com` DNS — keeping the Mailgun `MX`/`TXT` records
+  untouched), `S6` (licence), and later `S4`/`S5` (Phase 7 photos and thresholds).
+- **One dead end recorded:** the radio-group season picker (`docs/DEAD-ENDS.md`). Read it before
+  touching `src/components/season-picker.tsx`.
+
+---
+
+## 5 Dec 2026 — Handoff audit for migrating off Cursor to Gemini
+
+Shannon is moving this whole workflow off Cursor and onto Gemini. This is literally the test
+case the `docs/` memory architecture (`D-14`) was designed for on day one — plain markdown,
+versioned with the code, surviving a harness and model switch intact.
+
+I audited the whole repository, ran a clean `npm ci` with typecheck, lint, and unit tests (all
+59 green), and re-checked the live deployment and DNS rather than relying on September's notes.
+
+**Good news first: the application code has zero Cursor lock-in.** Nothing in `src/`, `tests/`,
+or `package.json` depends on Cursor at all.
+
+**The real migration work is in hosting and git plumbing, not code.** Three things are still
+coupled to Cursor and will bite if overlooked:
+
+1. **The repository lives on Cursor Origin (`shannon-goad/hueristic`), not GitHub.**
+   `github.com/poncho-boy/hueristic` still does not exist. Leaving it on Origin keeps the workflow
+   dependent on Cursor's `origin` CLI and credentials, and external GitHub-connected tools cannot
+   see it.
+2. **Vercel is linked to `cursor-origin`, not GitHub.** Once the repo is pushed to GitHub with
+   full history, Vercel's Git setting on project `hueristic` needs to be disconnected from
+   `cursor-origin` and connected to `poncho-boy/hueristic` so commits keep auto-deploying.
+3. **GitHub Actions CI (`.github/workflows/ci.yml`) has never actually run.** It was written in
+   Phase 0 assuming GitHub, before the repo landed on Origin. The first push to GitHub will be
+   its first real execution, and that is also when visual-regression baselines (`BACKLOG.md` #8)
+   can finally be generated from CI's Playwright container.
+
+**Two small doc drifts caught and fixed during the audit.** `README.md` still claimed Phase 0
+complete (no product logic), and `AGENTS.md` still said "deployed nowhere yet". Both are now
+current. Also added `GEMINI.md` at the repo root — a thin pointer to `AGENTS.md` matching
+`CLAUDE.md` — and wrote `docs/HANDOFF.md` as a one-time briefing for both Shannon and the
+incoming Gemini agent.
+
+**Confirmed unchanged since September:** Vercel Authentication is still enabled on the live
+deployment (redirecting visitors to Vercel Login), and `shannongoad.com` DNS is still untouched
+(empty apex, `www` pointing at dead `ghs.googlehosted.com`, live Mailgun `MX`/`TXT` records
+intact). Also noticed `npm audit` now flags vulnerabilities in the September lockfile — noted
+for a dedicated dependency-update commit once the new workflow is running.
+
+**Next.** Shannon moves the repo to GitHub and reconnects Vercel (`S7`), then Gemini picks up
+Phase 2: image intake and the EXIF-stripping sanitiser.
 
 ---
 

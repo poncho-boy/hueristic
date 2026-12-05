@@ -4,9 +4,11 @@ Hueristic answers one question about one garment: **should I buy this?** You pic
 colour season yourself, drop in a photo of an item, and the app tells you how well that
 item's colours fit your palette. Everything runs on your device.
 
-**Status: Phase 1 complete.** Next 16 app, deployed nowhere yet. You can declare a colour season
-and it is remembered in this browser. Test harnesses, accessibility checks, and CI are in place.
-The drop zone and the colour pipeline are Phases 2 and 3. See `docs/PLAN.md`.
+**Status: Phase 1 complete, deployed to Vercel.** Next 16 app live at
+`hueristic-poncho-boy.vercel.app` (currently behind Vercel Authentication; custom domain DNS not
+pointed yet). You can declare a colour season and it is remembered in this browser. Test
+harnesses, accessibility checks, and CI are in place. The drop zone and the colour pipeline are
+Phases 2 and 3. See `docs/PLAN.md` and `docs/HANDOFF.md`.
 
 ---
 
@@ -22,6 +24,7 @@ The drop zone and the colour pipeline are Phases 2 and 3. See `docs/PLAN.md`.
 | `docs/PLAN.md` | Phased plan, testing strategy, non-goals | Before starting a phase |
 | `docs/DESIGN-CONVERSATION.md` | The full narrative of how we got here | Once, for context |
 | `docs/HOSTING.md` | Deploy target, DNS, what Shannon must do by hand | When touching deploy |
+| `docs/HANDOFF.md` | Point-in-time Cursor → Gemini migration notes | First session after migrating |
 
 `docs/DECISIONS.md` entries have IDs (`D-01`, `D-02`, …). Cite them in commit messages and
 in code comments when a decision explains something non-obvious.

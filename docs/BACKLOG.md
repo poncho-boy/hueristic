@@ -22,6 +22,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | S4 | Twenty to forty labelled garment photos | `todo` | Blocks Phase 7 only. Format and priorities in `PLAN.md` |
 | S5 | Verdict band thresholds | `blocked` | Hers to decide, in Phase 7, against the accuracy suite. Do not guess |
 | S6 | Choose a licence | `todo` | Affects whether fixture images can be committed to a public repo |
+| S7 | Migrate repo from Cursor Origin to GitHub and reconnect Vercel | `todo` | Needed to leave Cursor cleanly: push full history to `github.com/poncho-boy/hueristic`, switch Vercel Project Settings → Git from `cursor-origin` to GitHub, and verify `.github/workflows/ci.yml` runs for the first time. Steps in `docs/HANDOFF.md` |
 
 ---
 
@@ -33,7 +34,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | 2 | shadcn/ui initialised | `todo` | Deferred twice now, and worth re-examining rather than assuming. `shadcn init` rewrites `globals.css` with its own token set, which would collide with the palette and its contrast test. Phase 1 turned out not to need it: the picker is four buttons and the platform handles the rest. Its real value starts at the first overlay with focus management — the consent modal in Phase 8, or a region editor in Phase 6. Initialise it there, and reconcile the two theme systems deliberately rather than by overwrite |
 | 3 | Vitest and Testing Library configured | `done` | Plus a harness smoke test so config rot fails loudly |
 | 4 | Playwright configured, running against a production build | `done` | Desktop and mobile projects |
-| 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container |
+| 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container. **Note:** written for GitHub, so it has never executed while the repo lived on Cursor Origin; verify its first run after `S7` |
 | 6 | Vercel connected, deploying on push | `done` | Project `hueristic` on team `poncho-boy`, linked via `cursor-origin`. Commits to `main` deploy automatically |
 | 7 | Landing page at `/`, app shell at `/hueristic` | `done` | |
 | 8 | Visual regression, performance budget, and axe harnesses | `partial` | Axe is in CI and caught a real contrast bug immediately. Visual regression is written but **out of CI**: baselines must be generated in the same environment that checks them, and there is no Docker here to reproduce CI's pinned container. Generate them from a CI run, commit them, then add `test:visual` to the workflow. Performance budget deferred to Phase 3 — there is no scoring pipeline to measure, and a budget over nothing is theatre |
