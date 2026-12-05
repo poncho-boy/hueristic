@@ -53,6 +53,19 @@ to the decision record that establishes it.
 
 ---
 
+## Response rules
+
+How every reply to Shannon is written, in chat and in session reports.
+
+1. **Brevity.** Say what was found or done first. No preamble.
+2. **Verify before claiming.** Check every factual claim against the code, the docs, or a
+   command's output, and cite the source. If something can't be verified, say "unverified".
+3. **Prove changes work** with a test or command output, not reasoning alone.
+4. **End every response with a list headed "Needs your judgment"**: the decisions only a human
+   can make, each in **bold**. If there are none, write "Nothing needs your judgment".
+
+---
+
 ## Session protocol
 
 1. Read `docs/JOURNAL.md` (top entry), `docs/BACKLOG.md`, and `docs/WORKING-AGREEMENT.md`.
