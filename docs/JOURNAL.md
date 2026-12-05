@@ -13,20 +13,21 @@ reads nothing else.
 **Updated:** 5 Dec 2026
 
 - **Phase:** Phase 1 done and **deployed**. Live at `hueristic-poncho-boy.vercel.app`, still
-  behind Vercel Authentication (re-verified 5 Dec). Typecheck, lint, and all 59 unit tests pass
-  on a clean `npm ci`; 26 Playwright E2E/a11y tests exist.
-- **Migration in progress:** Shannon is moving the workflow off Cursor to Gemini. Added
-  `GEMINI.md` at the repo root and a point-in-time briefing in `docs/HANDOFF.md`.
-- **Next action (Shannon):** migrate the git repo from Cursor Origin (`shannon-goad/hueristic`)
-  to GitHub (`poncho-boy/hueristic`) and reconnect Vercel's Git integration (`BACKLOG.md` `S7`).
+  behind Vercel Authentication (re-verified 5 Dec: the URL answers with a 302 to Vercel's SSO
+  login). On a clean `npm ci`: typecheck and lint pass, 59 unit tests and 26 Playwright E2E/a11y
+  tests pass.
+- **Workflow:** staying on Cursor with Claude. The planned move to Gemini is **not happening**
+  (`D-22`). `GEMINI.md` stays as a pointer; `docs/HANDOFF.md` has been deleted.
+- **Repository:** GitHub, `poncho-boy/hueristic`, **public**, no licence yet. CI's first run there
+  passed ([run 47466954334](https://github.com/poncho-boy/hueristic/actions/runs/47466954334),
+  commit `ca2dffb`). The old Origin repo `shannon-goad/hueristic` still exists, unused.
+- **Deployment:** Vercel project `hueristic` on team `poncho-boy`. Shannon reports it now deploys
+  from GitHub; that is **unverified** by any agent (`HOSTING.md`).
 - **Next action (code):** Phase 2 — image intake and the EXIF-stripping sanitiser.
-- **Repository:** currently Cursor Origin, `shannon-goad/hueristic`, private. `poncho-boy/hueristic`
-  on GitHub does not exist yet (404 as of 5 Dec).
-- **Deployment:** Vercel project `hueristic` on team `poncho-boy`, currently linked through
-  `cursor-origin`. Details in `HOSTING.md`.
-- **Open on Shannon:** `S7` (Origin → GitHub + Vercel reconnect), `S3` (disable Vercel
+- **Open on Shannon:** `S6` (licence, more pressing now the repo is public), `S3` (disable Vercel
   Authentication, then point `shannongoad.com` DNS — keeping the Mailgun `MX`/`TXT` records
-  untouched), `S6` (licence), and later `S4`/`S5` (Phase 7 photos and thresholds).
+  untouched), `S8` (archive or delete the Origin repo), and later `S4`/`S5` (Phase 7 photos and
+  thresholds).
 - **One dead end recorded:** the radio-group season picker (`docs/DEAD-ENDS.md`). Read it before
   touching `src/components/season-picker.tsx`.
 

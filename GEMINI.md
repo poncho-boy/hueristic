@@ -8,8 +8,6 @@ At the start of every session, read:
 - `docs/BACKLOG.md` (what is left to do)
 - `docs/WORKING-AGREEMENT.md` (how Shannon wants to collaborate)
 
-If this is the first session after migrating off Cursor, read `docs/HANDOFF.md` too.
-
 Two rules that get violated most often, repeated here so they are hard to miss:
 
 - **Tests ship in the same commit as the logic they test.** One commit, one logical change (`D-19`).

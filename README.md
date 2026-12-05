@@ -13,8 +13,8 @@ It runs entirely in your browser. Your photos are never uploaded.
 
 **Phase 1 complete, deployed to Vercel.** There is a running Next.js app with a landing page at
 `/` and the app at `/hueristic`. You can declare your colour season and it is remembered in this
-browser, with unit, end-to-end, and accessibility test harnesses and a GitHub Actions workflow in
-place. The drop zone, image sanitiser, and colour pipeline are Phases 2 and 3.
+browser. Unit, end-to-end, and accessibility tests run in GitHub Actions on every push. The drop
+zone, image sanitiser, and colour pipeline are Phases 2 and 3.
 
 The design was worked out in full before any code was written, and it is all recorded in
 `docs/`. Start with [`docs/PLAN.md`](docs/PLAN.md) for what gets built, in what order, and how
@@ -54,8 +54,7 @@ you know what to look for instead.
 | [`docs/JOURNAL.md`](docs/JOURNAL.md) | Running log of progress, newest first |
 | [`docs/DEAD-ENDS.md`](docs/DEAD-ENDS.md) | Approaches that were tried and did not work |
 | [`docs/DESIGN-CONVERSATION.md`](docs/DESIGN-CONVERSATION.md) | The narrative of how the design was reached |
-| [`docs/HOSTING.md`](docs/HOSTING.md) | Deploy target, DNS setup, manual steps |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Point-in-time Cursor → Gemini migration briefing |
+| [`docs/HOSTING.md`](docs/HOSTING.md) | Code host, deploy target, DNS setup, manual steps |
 | [`docs/WORKING-AGREEMENT.md`](docs/WORKING-AGREEMENT.md) | Collaboration preferences |
 
 ## Running it locally
@@ -80,7 +79,8 @@ Then open [http://localhost:43117](http://localhost:43117). The app itself lives
 | Production build | `npm run build` |
 
 End-to-end tests build the app and run against the production server rather than the dev
-server, so a path that only breaks in production fails locally too.
+server, so a path that only breaks in production fails locally too. On a fresh machine, run
+`npx playwright install --with-deps chromium` once before the first end-to-end run.
 
 ## Licence
 

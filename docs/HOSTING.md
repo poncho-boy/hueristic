@@ -60,24 +60,20 @@ record being *replaced* is the `www` CNAME, which currently points at a Google-h
 
 ## Where the code lives
 
-**Cursor Origin, not GitHub:** [`shannon-goad/hueristic`](https://cursor.com/codebase/shannon-goad/hueristic),
-private. Clone it with the Origin CLI (`origin repo clone shannon-goad/hueristic`);
-see the [CLI docs](https://cursor.com/docs/origin/cli).
+**GitHub:** [`poncho-boy/hueristic`](https://github.com/poncho-boy/hueristic), default branch
+`main` (`D-22`). Verified 5 Dec 2026 with the GitHub API: the repository was created 5 Dec 2026
+at 02:19 UTC, it is **public**, and it has **no licence** (`BACKLOG.md` `S6`).
 
-This matters because **Vercel's "Import Git Repository" list only shows GitHub, GitLab, and
-Bitbucket repos** — an Origin repository will never appear there, no matter how long you wait.
-That is not a sync delay. The link is made instead through Cursor's Publish flow (or the Vercel
-MCP's `create_git_project` with `provider: cursor-origin`), which produces a normal Vercel
-project with normal deploy-on-push behaviour.
+GitHub Actions runs `.github/workflows/ci.yml` on every push to `main` and on pull requests. Its
+first run on GitHub was
+[run 47466954334](https://github.com/poncho-boy/hueristic/actions/runs/47466954334), on commit
+`ca2dffb`, and both jobs passed.
 
-Shannon's GitHub account is `poncho-boy`, and as of 5 Dec 2026 `poncho-boy/hueristic` does not
-exist yet — GitHub is not currently part of this deployment.
-
-**Migrating off Cursor:** if Shannon leaves Cursor and moves her workflow to Gemini, the
-canonical repository should be pushed to `github.com/poncho-boy/hueristic` (preserving full git
-history) and Vercel's Git link switched from `cursor-origin` to GitHub in Project Settings → Git.
-Moving to GitHub also brings `.github/workflows/ci.yml` online — it has never actually run while
-the repo lived on Origin. Full migration steps are in `docs/HANDOFF.md`.
+**History.** From 3 Sep to 5 Dec 2026 the repository lived on Cursor Origin as
+`shannon-goad/hueristic` (private), linked to Vercel through `cursor-origin`. It was pushed to
+GitHub with full history: the Origin repository's `main` is also at `ca2dffb`, checked 5 Dec 2026.
+The Origin repository **still exists**. Whether to archive or delete it is Shannon's call
+(`BACKLOG.md` `S8`). Nothing reads from it any more, so leaving it costs nothing but confusion.
 
 ## Deployment, as built
 
@@ -88,12 +84,15 @@ Done 23 Sep 2026.
 | Vercel project | `hueristic` |
 | Team | `poncho-boy` (`team_XcT3D0Nd6OH9yyQkDkOVAvTf`), Hobby plan |
 | Project ID | `prj_p7Ce5Pnmz5kDPdaKGxAGLppqjODf` |
-| Git link | `cursor-origin` → `shannon-goad/hueristic` |
+| Git link | GitHub → `poncho-boy/hueristic` (**unverified**, see below) |
 | Production branch | `main` |
 | Aliases | `hueristic.vercel.app`, `hueristic-poncho-boy.vercel.app`, `hueristic-git-main-poncho-boy.vercel.app` |
 
-Commits to `main` deploy automatically. The Hobby plan did not block linking an Origin
-repository here; the documented restriction applies to Cursor *team* accounts.
+**The GitHub link is unverified.** Shannon reports that Vercel now deploys from GitHub, replacing
+the original `cursor-origin` link to `shannon-goad/hueristic`. No agent session has been able to
+read the project's Git settings: the Vercel MCP needs an interactive login, and the deployment
+itself sits behind Vercel Authentication. To check it, open Vercel → project `hueristic` →
+Settings → Git, or look for a Vercel deployment status on a recent commit on GitHub.
 
 ### Deployment protection
 
@@ -110,7 +109,7 @@ Deployment Protection → Vercel Authentication → disable. Via the API: `updat
 ## Setup runbook
 
 Tracked as `S1`–`S3` in `BACKLOG.md`. The repository and the Vercel project both exist now, so
-only the domain step remains.
+only the domain step remains. Turn off Vercel Authentication (above) first.
 
 ### Point the domain at Vercel
 

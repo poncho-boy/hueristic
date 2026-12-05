@@ -4,11 +4,11 @@ Hueristic answers one question about one garment: **should I buy this?** You pic
 colour season yourself, drop in a photo of an item, and the app tells you how well that
 item's colours fit your palette. Everything runs on your device.
 
-**Status: Phase 1 complete, deployed to Vercel.** Next 16 app live at
+**Status: Phase 1 complete, deployed to Vercel.** Code lives on GitHub at
+`poncho-boy/hueristic`, where CI runs on every push to `main`. The Next 16 app is live at
 `hueristic-poncho-boy.vercel.app` (currently behind Vercel Authentication; custom domain DNS not
-pointed yet). You can declare a colour season and it is remembered in this browser. Test
-harnesses, accessibility checks, and CI are in place. The drop zone and the colour pipeline are
-Phases 2 and 3. See `docs/PLAN.md` and `docs/HANDOFF.md`.
+pointed yet). You can declare a colour season and it is remembered in this browser. The drop zone
+and the colour pipeline are Phases 2 and 3. See `docs/PLAN.md` and `docs/HOSTING.md`.
 
 ---
 
@@ -23,8 +23,7 @@ Phases 2 and 3. See `docs/PLAN.md` and `docs/HANDOFF.md`.
 | `docs/DEAD-ENDS.md` | What was tried and did not work | Before attempting anything clever |
 | `docs/PLAN.md` | Phased plan, testing strategy, non-goals | Before starting a phase |
 | `docs/DESIGN-CONVERSATION.md` | The full narrative of how we got here | Once, for context |
-| `docs/HOSTING.md` | Deploy target, DNS, what Shannon must do by hand | When touching deploy |
-| `docs/HANDOFF.md` | Point-in-time Cursor → Gemini migration notes | First session after migrating |
+| `docs/HOSTING.md` | Code host, deploy target, DNS, what Shannon must do by hand | When touching deploy |
 
 `docs/DECISIONS.md` entries have IDs (`D-01`, `D-02`, …). Cite them in commit messages and
 in code comments when a decision explains something non-obvious.
@@ -78,6 +77,7 @@ test instead of writing it down. A stale doc lies quietly; a stale test fails lo
 | Task | Command |
 | --- | --- |
 | Install | `npm ci` |
+| Browser for E2E, once per machine | `npx playwright install --with-deps chromium` |
 | Dev server | `npm run dev` (port 43117) |
 | Unit + component tests | `npm test` (`npm run test:watch` while working) |
 | E2E + accessibility | `npm run test:e2e` |

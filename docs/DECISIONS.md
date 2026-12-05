@@ -38,6 +38,7 @@ code existed. See `DESIGN-CONVERSATION.md` for the narrative version.
 | D-19 | One logical change per commit, tests included | Accepted |
 | D-20 | Prefer an executable test over a written note | Accepted |
 | D-21 | No dark mode | Accepted |
+| D-22 | Code lives on GitHub; the workflow stays on Cursor | Accepted |
 
 ---
 
@@ -551,3 +552,29 @@ point it is a worse version of not having one.
 This is the kind of decision a future session would otherwise "fix" as an oversight. It is not an
 oversight. If dark mode is ever revisited, the swatch comparison and meter areas must stay on a
 fixed light surface.
+
+---
+
+## D-22 — Code lives on GitHub; the workflow stays on Cursor
+
+**Status:** Accepted. Established 5 Dec 2026. Supersedes the 23 Sep 2026 conclusion (journal) that
+there was "no reason to mirror to GitHub at all".
+
+**Context.** The repository was created on Cursor Origin (`shannon-goad/hueristic`) and linked to
+Vercel through `cursor-origin`. On 5 Dec 2026 a move off Cursor to Gemini was planned, which
+needed the code somewhere tool-neutral. The repository was pushed to GitHub with full history.
+Then the Gemini move was called off: the project stays on Cursor, with Claude.
+
+**Decision.** `github.com/poncho-boy/hueristic` is the canonical repository and `main` is the
+branch that deploys. CI is GitHub Actions (`.github/workflows/ci.yml`). Agent work continues in
+Cursor. `GEMINI.md` stays as a thin pointer to `AGENTS.md`, like `CLAUDE.md`, because it costs
+nothing and keeps the repository harness-neutral (`D-14`).
+
+**Rejected.** *Moving back to Origin* now that Cursor is staying: GitHub Actions only runs on
+GitHub, it is where CI has already passed, and GitHub-connected tools can see it. *Keeping both
+as live remotes*: two sources of truth drift. *Deleting `GEMINI.md`*: no benefit, and it would
+have to be re-added if the harness ever changes.
+
+**Consequences.** The old Origin repository is now unused; whether to archive or delete it is
+Shannon's call (`BACKLOG.md` `S8`). The GitHub repository is public, so the licence (`S6`)
+matters now rather than later.
