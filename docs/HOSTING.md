@@ -84,15 +84,19 @@ Done 23 Sep 2026.
 | Vercel project | `hueristic` |
 | Team | `poncho-boy` (`team_XcT3D0Nd6OH9yyQkDkOVAvTf`), Hobby plan |
 | Project ID | `prj_p7Ce5Pnmz5kDPdaKGxAGLppqjODf` |
-| Git link | GitHub → `poncho-boy/hueristic` (**unverified**, see below) |
+| Git link | GitHub → `poncho-boy/hueristic` (verified by behaviour, see below) |
 | Production branch | `main` |
 | Aliases | `hueristic.vercel.app`, `hueristic-poncho-boy.vercel.app`, `hueristic-git-main-poncho-boy.vercel.app` |
 
-**The GitHub link is unverified.** Shannon reports that Vercel now deploys from GitHub, replacing
-the original `cursor-origin` link to `shannon-goad/hueristic`. No agent session has been able to
-read the project's Git settings: the Vercel MCP needs an interactive login, and the deployment
-itself sits behind Vercel Authentication. To check it, open Vercel → project `hueristic` →
-Settings → Git, or look for a Vercel deployment status on a recent commit on GitHub.
+**Vercel deploys from GitHub.** It was originally linked through `cursor-origin` to
+`shannon-goad/hueristic`. Evidence from the GitHub API, 5 Dec 2026: the push of `2032efb` to `main`
+produced a GitHub deployment created by `vercel[bot]` (environment `Production`, state `success`)
+and a `Vercel` commit status linking to `vercel.com/poncho-boy/hueristic`. The same happened for
+`c00df62`. The earlier `ca2dffb`, pushed before the link was switched, has neither.
+
+Still **unverified**: the Settings → Git page itself, for example whether the old `cursor-origin`
+link was removed rather than left alongside. The Vercel MCP needs an interactive login, so no
+agent session has read it.
 
 ### Deployment protection
 

@@ -39,6 +39,7 @@ code existed. See `DESIGN-CONVERSATION.md` for the narrative version.
 | D-20 | Prefer an executable test over a written note | Accepted |
 | D-21 | No dark mode | Accepted |
 | D-22 | Code lives on GitHub; the workflow stays on Cursor | Accepted |
+| D-23 | Visual baselines come only from CI's pinned Playwright image | Accepted |
 
 ---
 
@@ -578,3 +579,26 @@ have to be re-added if the harness ever changes.
 **Consequences.** The old Origin repository is now unused; whether to archive or delete it is
 Shannon's call (`BACKLOG.md` `S8`). The GitHub repository is public, so the licence (`S6`)
 matters now rather than later.
+
+---
+
+## D-23 — Visual baselines come only from CI's pinned Playwright image
+
+**Status:** Accepted. Established 5 Dec 2026.
+
+**Context.** Screenshot diffs fail on font rasterisation alone when the machine that renders the
+baseline differs from the one that checks it. CI's e2e job runs in
+`mcr.microsoft.com/playwright:v1.63.0-noble`.
+
+**Decision.** Baselines in `tests/e2e/visual.spec.ts-snapshots/` are generated inside that exact
+image, with Docker, using the command in `tests/e2e/visual.spec.ts`. `npm run test:visual` is
+expected to fail on any other machine, a laptop or a bare agent VM included. That is not a bug.
+
+**Rejected.** *Regenerating on whatever machine the test fails on*: makes CI permanently red.
+*Raising the diff tolerance until host and container agree*: hides the layout regressions the
+check exists to catch. *Downloading baselines from a CI run's artifacts*: works, but is slower
+and needs a throwaway commit. A local container is the same environment with a faster loop.
+
+**Consequences.** Bumping `@playwright/test` means bumping the CI image tag and regenerating the
+baselines in the new image, in the same commit. Any intentional visual change to a snapshotted
+page also regenerates them in the container.

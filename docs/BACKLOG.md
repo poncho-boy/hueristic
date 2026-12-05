@@ -22,7 +22,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | S4 | Twenty to forty labelled garment photos | `todo` | Blocks Phase 7 only. Format and priorities in `PLAN.md` |
 | S5 | Verdict band thresholds | `blocked` | Hers to decide, in Phase 7, against the accuracy suite. Do not guess |
 | S6 | Choose a licence | `todo` | More pressing now: the GitHub repo is **public with no licence** (verified 5 Dec 2026), which means all rights reserved by default. Also affects whether fixture images can be committed |
-| S7 | Migrate repo from Cursor Origin to GitHub and reconnect Vercel | `done` | Full history pushed to `github.com/poncho-boy/hueristic`. CI's first run there passed: [run 47466954334](https://github.com/poncho-boy/hueristic/actions/runs/47466954334) on `ca2dffb`, both jobs green (verified via the GitHub API, 5 Dec 2026). Vercel's switch to the GitHub link is reported by Shannon but **unverified** (`HOSTING.md`) |
+| S7 | Migrate repo from Cursor Origin to GitHub and reconnect Vercel | `done` | Full history pushed to `github.com/poncho-boy/hueristic`. CI's first run there passed: [run 47466954334](https://github.com/poncho-boy/hueristic/actions/runs/47466954334) on `ca2dffb`, both jobs green (verified via the GitHub API, 5 Dec 2026). Vercel now deploys from GitHub: `vercel[bot]` created a successful Production deployment for `2032efb` (`HOSTING.md`). The Vercel Settings → Git page itself is unverified |
 | S8 | Archive or delete the old Cursor Origin repo | `todo` | `shannon-goad/hueristic` still exists, private, with `main` at `ca2dffb` (checked 5 Dec 2026). Nothing reads from it. Shannon's call |
 
 ---
@@ -36,7 +36,7 @@ These cannot proceed without her, and nothing else should wait on them.
 | 3 | Vitest and Testing Library configured | `done` | Plus a harness smoke test so config rot fails loudly |
 | 4 | Playwright configured, running against a production build | `done` | Desktop and mobile projects |
 | 5 | GitHub Actions: typecheck, lint, unit, E2E | `done` | Two jobs; E2E pinned to the matching Playwright container. First run on GitHub passed (`S7`) |
-| 6 | Vercel connected, deploying on push | `done` | Project `hueristic` on team `poncho-boy`. Originally linked via `cursor-origin`; now reportedly linked to GitHub, **unverified** (`HOSTING.md`) |
+| 6 | Vercel connected, deploying on push | `done` | Project `hueristic` on team `poncho-boy`. Originally linked via `cursor-origin`; now deploys from GitHub `main`, verified by the Production deployment Vercel created for `2032efb` (`HOSTING.md`) |
 | 7 | Landing page at `/`, app shell at `/hueristic` | `done` | |
 | 8 | Visual regression, performance budget, and axe harnesses | `done` | Axe is in CI and caught a real contrast bug immediately. Visual regression is in CI since 5 Dec 2026: baselines rendered inside CI's pinned image `mcr.microsoft.com/playwright:v1.63.0-noble` (Docker on the agent VM), so they fail anywhere else by design. Regenerate command in `tests/e2e/visual.spec.ts`. Performance budget deferred to Phase 3 — there is no scoring pipeline to measure, and a budget over nothing is theatre (`PLAN.md`, testing strategy) |
 | 9 | Fill in the command tables in `AGENTS.md` and `README.md` | `done` | |

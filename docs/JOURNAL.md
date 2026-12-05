@@ -15,21 +15,82 @@ reads nothing else.
 - **Phase:** Phase 1 done and **deployed**. Live at `hueristic-poncho-boy.vercel.app`, still
   behind Vercel Authentication (re-verified 5 Dec: the URL answers with a 302 to Vercel's SSO
   login). On a clean `npm ci`: typecheck and lint pass, 59 unit tests and 26 Playwright E2E/a11y
-  tests pass.
+  tests pass. CI now also runs 2 visual-regression snapshots (`D-23`).
 - **Workflow:** staying on Cursor with Claude. The planned move to Gemini is **not happening**
   (`D-22`). `GEMINI.md` stays as a pointer; `docs/HANDOFF.md` has been deleted.
 - **Repository:** GitHub, `poncho-boy/hueristic`, **public**, no licence yet. CI's first run there
   passed ([run 47466954334](https://github.com/poncho-boy/hueristic/actions/runs/47466954334),
   commit `ca2dffb`). The old Origin repo `shannon-goad/hueristic` still exists, unused.
-- **Deployment:** Vercel project `hueristic` on team `poncho-boy`. Shannon reports it now deploys
-  from GitHub; that is **unverified** by any agent (`HOSTING.md`).
-- **Next action (code):** Phase 2 — image intake and the EXIF-stripping sanitiser.
+- **Deployment:** Vercel project `hueristic` on team `poncho-boy`, deploying from GitHub `main`
+  (verified: `vercel[bot]` created Production deployments for `2032efb` and `c00df62`). The
+  Settings → Git page itself is unverified (`HOSTING.md`).
+- **Next action (code):** Phase 2 — image intake and the EXIF-stripping sanitiser. The plan is
+  written but lives outside the repo, in the Cursor Project store at
+  `plans/phase-2-image-intake.plan.md`. It has four questions for Shannon to answer before the UI
+  work starts.
 - **Open on Shannon:** `S6` (licence, more pressing now the repo is public), `S3` (disable Vercel
   Authentication, then point `shannongoad.com` DNS — keeping the Mailgun `MX`/`TXT` records
   untouched), `S8` (archive or delete the Origin repo), and later `S4`/`S5` (Phase 7 photos and
   thresholds).
 - **One dead end recorded:** the radio-group season picker (`docs/DEAD-ENDS.md`). Read it before
   touching `src/components/season-picker.tsx`.
+
+---
+
+## 5 Dec 2026 — On GitHub for real, staying on Cursor, and screenshots in CI
+
+The Gemini move is off. The project stays on Cursor with Claude, and the one lasting result of
+the migration is the part worth keeping: the code is on GitHub now. So this session tidied up
+after a migration that was half done and then called off, and finished the one Phase 0 item that
+had been waiting on GitHub all along.
+
+**Everything still passes on a clean machine, after one environment fix.** `npm ci`, typecheck,
+lint and all 59 unit tests passed first time. The end-to-end suite failed at first, but only
+because this VM had no Playwright browser installed. `npx playwright install --with-deps
+chromium` fixed that, and all 26 tests passed. That command is now in the command tables of
+`AGENTS.md` and `README.md`. It was buried in `HANDOFF.md` before.
+
+**I checked the move to GitHub rather than taking it on trust.** CI's first ever run, run
+47466954334 on `ca2dffb`, passed both jobs. The GitHub copy has the full history: the old Origin
+repo's `main` is the same commit. Two things surprised me. The GitHub repo is **public**, and it
+has **no licence**, which means "all rights reserved" by default. That makes the licence question
+(`S6`) more pressing than "later". I left both alone, since they are Shannon's calls.
+
+**The Vercel link went from unverified to verified during the session**, which is a nice example
+of why "unverified" is worth writing down. I could not read Vercel's Git settings: the Vercel tool
+needs an interactive login. `ca2dffb` carried no Vercel status at all. So I marked the GitHub link
+unverified and pushed my first commit. Shortly after, `vercel[bot]` had created a successful
+Production deployment for it on GitHub. So Vercel deploys from GitHub, proven by behaviour. The
+settings page itself is still unseen.
+
+**`docs/HANDOFF.md` is gone.** It was a briefing for a migration that is no longer happening.
+What was still true moved to `HOSTING.md`, the command tables, and a new backlog item for the 16
+`npm audit` advisories (37). `GEMINI.md` stays as a pointer, like `CLAUDE.md`. `D-22` records why
+the code is on GitHub but the workflow is on Cursor, so neither question gets reopened by
+accident. It also supersedes my September claim that there was "no reason to mirror to GitHub".
+
+**New response rules in `AGENTS.md`:** lead with the outcome, verify and cite or say
+"unverified", prove changes with output, and end with a bolded "Needs your judgment" list. One
+tension worth naming: `WORKING-AGREEMENT.md` says "completeness beats brevity", and the new first
+rule says brevity. I read them as compatible: be complete about what matters, cut the preamble.
+But it is Shannon's preference to settle, so I did not edit the working agreement.
+
+**Visual regression is finally in CI** (backlog item 8, open since Phase 0). The blocker was always
+"no Docker to reproduce CI's container". This VM allowed installing Docker, so I rendered the
+baselines inside the exact pinned image CI uses. They passed three runs in a row there, then
+passed on GitHub: run 47544464159, 26 end-to-end and 2 visual tests. One small trap avoided:
+Playwright's HTML reporter empties its folder on every run, so a second Playwright step would
+have silently erased the end-to-end report. The visual step now reports into a subfolder. `D-23`
+records that baselines come only from that image, and that a local failure of `test:visual` is
+expected.
+
+**Phase 2 is planned, not started.** The plan proposes pure, unit-tested modules (file type from
+bytes, an EXIF reader, size maths), a sanitiser that strips metadata by redrawing through a canvas,
+and one `intake()` function that all four input methods call. Four calls are Shannon's: the size
+cap, a separate camera button, what to do with HEIC files, and what the screen says after a photo
+is taken in, before scoring exists.
+
+No dead ends this session.
 
 ---
 
