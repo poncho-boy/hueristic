@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     # Pinned to the image matching the installed Playwright version so browser
     # and font rendering are identical on every run. Must be bumped together
-    # with the @playwright/test dependency.
+    # with the @playwright/test dependency, and the visual baselines regenerated.
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
@@ -48,6 +48,15 @@ jobs:
 
       # Builds and starts the production server via playwright.config.ts.
       - run: npm run test:e2e
+
+      # Baselines in tests/e2e/visual.spec.ts-snapshots were rendered in this
+      # exact container image. Regenerate them in it whenever the image changes.
+      # The HTML reporter empties its folder on every run, so this run reports
+      # into a subfolder instead of overwriting the end-to-end report.
+      - run: npm run test:visual
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/visual
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

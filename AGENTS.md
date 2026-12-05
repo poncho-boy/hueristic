@@ -94,7 +94,7 @@ test instead of writing it down. A stale doc lies quietly; a stale test fails lo
 | Dev server | `npm run dev` (port 43117) |
 | Unit + component tests | `npm test` (`npm run test:watch` while working) |
 | E2E + accessibility | `npm run test:e2e` |
-| Visual regression | `npm run test:visual` (not in CI yet — see `BACKLOG.md` item 8) |
+| Visual regression | `npm run test:visual` (only passes inside CI's Playwright container; regenerate baselines with the command in `tests/e2e/visual.spec.ts`) |
 | Typecheck | `npm run typecheck` |
 | Lint | `npm run lint` |
 | Production build | `npm run build` |
